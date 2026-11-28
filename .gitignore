@@ -17,7 +17,7 @@
 /Knowledge-Factory/3-Resources/*
 !/Knowledge-Factory/3-Resources/README.md
 !/Knowledge-Factory/3-Resources/.gitkeep
-# Knowledge notes are tracked (repo made private, decision 2026-11-28); binaries are ignored by extension below.
+# Knowledge notes (Markdown) are tracked in the PUBLIC repo (FD-007, 2026-11-28); binaries are ignored by extension below.
 !/Knowledge-Factory/3-Resources/Notes/
 /Knowledge-Factory/5-Archive/*
 !/Knowledge-Factory/5-Archive/README.md

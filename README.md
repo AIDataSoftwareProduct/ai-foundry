@@ -12,7 +12,7 @@ Start with `AGENTS.md` (rules for every agent), `factory.json` (layer map) and `
 2. Clone into your home folder (code finds the root by `factory.json`, so the folder name is free; the owner uses `C:\Users\<you>\AI Foundry`):
 
    ```powershell
-   git clone https://github.com/AIDataSoftwareProduct/Knowledge-Factory.git "$HOME\AI Foundry"
+   git clone https://github.com/AIDataSoftwareProduct/ai-foundry.git "$HOME\AI Foundry"
    ```
 
 3. Run the restore script from the repo root. It creates the empty bucket skeleton, runs `uv sync` in every project with a `pyproject.toml`, and regenerates the agent wrappers:
