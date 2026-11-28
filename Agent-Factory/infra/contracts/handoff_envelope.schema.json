@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "handoff_envelope.schema.json",
+  "title": "Handoff envelope",
+  "description": "The structured wrapper for an agent-to-agent handoff (kernel law 4: never free text). Core fields match infra/vault_bridge's Envelope (schema_version, envelope_id, created, kind, from_agent, run_id, payload) so one shape runs through the OS; vault_bridge covers agent-to-vault writes, this covers agent-to-agent work. Handoff fields follow blueprints/architect/library/templates/handoff_envelope_template.md. payload_schema names the contract the payload must meet.",
+  "type": "object",
+  "required": ["schema_version", "envelope_id", "created", "kind", "from_agent", "to_agent", "run_id", "item", "objective", "outputs_required", "acceptance_criteria", "return_to", "payload_schema", "payload"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "integer", "enum": [1]},
+    "envelope_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "created": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T"},
+    "kind": {"type": "string", "enum": ["research_request", "retrieval_context_pack", "plan", "build_request", "build_result", "eval_result", "diagnosis"]},
+    "from_agent": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "to_agent": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "run_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"},
+    "item": {"type": "string", "pattern": "^[A-Z]{2,6}-\\d{3,}$"},
+    "objective": {"type": "string", "minLength": 5},
+    "context": {"type": ["string", "array"]},
+    "inputs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "outputs_required": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "constraints": {"type": "array", "items": {"type": "string"}},
+    "acceptance_criteria": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "verification": {"type": "array", "items": {"type": "string"}},
+    "risks": {"type": "array"},
+    "open_questions": {"type": "array"},
+    "return_to": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "payload_schema": {"type": ["string", "null"], "pattern": "^[a-z_]+$"},
+    "payload": {"type": ["object", "null"]}
+  }
+}

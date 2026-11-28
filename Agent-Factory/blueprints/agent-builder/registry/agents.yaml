@@ -1,0 +1,62 @@
+agent_registry:
+  version: "0.1.0"
+  updated_at: "2026-06-15"
+  agents:
+    - agent_id: "meta-architect"
+      name: "architect"
+      version: "0.4.1"
+      type: "single_agent"
+      purpose: "Planner and strategic reasoning mind."
+      owner: "owner"
+      status: "active-pilot"
+      readiness_level: 5
+      eval_score: "8.4/10 from BUILDER-EVAL-20260615-001-architect-v041-audit"
+      last_reviewed: "2026-06-15"
+      known_failures:
+        - "No durable architect regression bank yet."
+        - "Eval execution is still manual."
+        - "First-read protocol should be split into quick-start and serious-work tiers."
+      upgrade_backlog:
+        - "Review and approve or reject blueprints/agent-builder/06_patches/pending/BUILDER-PATCH-ARCH-20260615-001-v041-to-v042.md."
+        - "Add architect regression bank before claiming Level 6 regression-safe status."
+      dependencies: []
+      optional_context_sources:
+        - "librarian retrieval output"
+
+    - agent_id: "meta-librarian"
+      name: "librarian"
+      version: "0.2.1"
+      type: "single_agent_with_internal_roles"
+      purpose: "Independent knowledge agent: research, index, retrieve, QA, eval, chronicle knowledge operations."
+      owner: "owner"
+      status: "active-pilot"
+      readiness_level: 5
+      eval_score: "Minimum retrieval pilot passed"
+      last_reviewed: "2026-06-15"
+      known_failures:
+        - "Not all new team docs are indexed yet."
+      upgrade_backlog:
+        - "Run inbox ingest pilot through librarian_ingestor."
+      dependencies: []
+      optional_context_sources: []
+
+    - agent_id: "meta-agent-builder"
+      name: "agent-builder"
+      version: "0.3.0"
+      type: "single_agent"
+      purpose: "Agent forge: build, audit, evaluate, upgrade, version, and maintain agents using source-grounded frontier practices."
+      owner: "owner"
+      status: "active-pilot"
+      readiness_level: 5
+      eval_score: "First golden audit pilot passed: BUILDER-EVAL-20260615-001-architect-v041-audit"
+      last_reviewed: "2026-06-15"
+      known_failures:
+        - "Only one agent-builder pilot has run."
+        - "Needs more build/audit trials before maintained or production-grade status."
+      upgrade_backlog:
+        - "Run second agent-builder pilot, preferably build or audit Agent Critic."
+        - "Add broader agent-builder regression/safety tests before Level 6."
+      dependencies: []
+      optional_context_sources:
+        - "librarian retrieval output when relevant"
+        - "Official frontier agent-building sources in blueprints/agent-builder/00_playbook/frontier_source_index.yaml"

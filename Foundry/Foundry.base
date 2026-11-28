@@ -1,0 +1,45 @@
+views:
+  - type: table
+    name: Queue
+    filters:
+      and:
+        - file.inFolder("Foundry/Queue")
+        - file.ext == "md"
+    order:
+      - file.name
+      - stage
+      - owner
+      - updated
+    sort:
+      - property: stage
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Decisions
+    filters:
+      and:
+        - file.inFolder("Foundry/Decisions")
+        - file.ext == "md"
+    order:
+      - file.name
+      - status
+      - date
+      - summary
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Capabilities
+    filters:
+      and:
+        - file.inFolder("Foundry/Capabilities")
+        - file.ext == "md"
+    order:
+      - file.name
+      - owner
+      - since
+      - replaced
+    sort:
+      - property: file.name
+        direction: ASC

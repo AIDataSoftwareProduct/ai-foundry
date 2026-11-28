@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "envelope_id": "4f1c2a9e8b7d6c5e4f3a2b1c0d9e8f7a",
+  "created": "2026-11-25T21:00:00Z",
+  "kind": "plan",
+  "from_agent": "architect",
+  "to_agent": "agent-builder",
+  "run_id": "run-20261125T210000-arch-a01",
+  "item": "LIB-003",
+  "objective": "Build the approved LIB-003 blueprint",
+  "context": "Owner approved framing and blueprint on 2026-12-02",
+  "inputs": ["agents/librarian/scripts/rebuild.py"],
+  "outputs_required": ["diff", "eval result file", "decision record draft"],
+  "constraints": ["one writer: agent-builder only", "stdlib only"],
+  "acceptance_criteria": [">=9/10 eval answers carry a valid citation"],
+  "verification": ["uv run python evals/run_evals.py"],
+  "risks": ["ids change between rebuilds"],
+  "open_questions": [],
+  "return_to": "observability",
+  "payload_schema": "architect_plan",
+  "payload": "__PLAN__"
+}

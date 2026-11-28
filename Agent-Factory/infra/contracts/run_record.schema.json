@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run_record.schema.json",
+  "title": "Run record",
+  "description": "One agent run (a Claude Code session or a subagent inside it). Appended to context/runs/YYYY-MM.jsonl. Markdown/JSONL is truth; runs.db is a rebuildable projection.",
+  "type": "object",
+  "required": ["schema_version", "run_id", "session_id", "agent", "harness", "event", "started_at", "ended_at", "outcome", "tokens", "tool_calls", "files_changed"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "integer", "enum": [1]},
+    "run_id": {"type": "string", "minLength": 1},
+    "session_id": {"type": "string", "minLength": 1},
+    "agent": {"type": "string", "minLength": 1},
+    "harness": {"type": "string", "enum": ["claude-code", "codex", "headless"]},
+    "event": {"type": "string", "enum": ["SessionEnd", "SubagentStop", "manual"]},
+    "started_at": {"type": ["string", "null"]},
+    "ended_at": {"type": "string", "minLength": 1},
+    "duration_s": {"type": ["number", "null"], "minimum": 0},
+    "models": {"type": "array", "items": {"type": "string"}},
+    "outcome": {"type": "string", "minLength": 1},
+    "turns": {"type": "integer", "minimum": 0},
+    "tokens": {
+      "type": "object",
+      "required": ["input", "output", "cache_read", "cache_write"],
+      "additionalProperties": false,
+      "properties": {
+        "input": {"type": "integer", "minimum": 0},
+        "output": {"type": "integer", "minimum": 0},
+        "cache_read": {"type": "integer", "minimum": 0},
+        "cache_write": {"type": "integer", "minimum": 0}
+      }
+    },
+    "cost_usd": {"type": ["number", "null"], "minimum": 0},
+    "tool_calls": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "tool_errors": {"type": "integer", "minimum": 0},
+    "files_changed": {"type": "array", "items": {"type": "string"}},
+    "cwd": {"type": ["string", "null"]},
+    "git_commit": {"type": ["string", "null"]},
+    "transcript_path": {"type": ["string", "null"]}
+  }
+}

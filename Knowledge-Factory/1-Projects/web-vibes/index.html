@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PeanutPricer — Simple pricing done right</title>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>🥜 PeanutPricer</h1>
+    <p><em>Price your product in minutes, not weeks.</em></p>
+
+    <nav>
+      <a href="#about">About</a> |
+      <a href="#features">Features</a> |
+      <a href="#pricing">Pricing</a> |
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <hr>
+
+  <!-- HERO -->
+  <section id="about">
+    <h2>What is PeanutPricer?</h2>
+    <p><strong>PeanutPricer</strong> helps solo founders and small teams calculate product prices based on cost and margin goals. It works offline and stores data locally.</p>
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Peanut_2015-08-10_13-38.jpg" alt="Peanut image" width="150">
+
+    <blockquote>
+      “The simplest pricing assistant for makers everywhere.”
+    </blockquote>
+  </section>
+
+  <hr>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <h2>Features</h2>
+    <ul>
+      <li><b>Smart suggestions:</b> enter cost and margin to get instant price bands.</li>
+      <li><b>Fast setup:</b> open one page — no account needed.</li>
+      <li><b>Export ready:</b> copy your plan or save as CSV later.</li>
+    </ul>
+
+    <ol>
+      <li>Open PeanutPricer.</li>
+      <li>Enter cost and target margin.</li>
+      <li>View suggested price instantly.</li>
+    </ol>
+  </section>
+
+  <hr>
+
+  <!-- TABLE OF SAMPLE DATA -->
+  <section>
+    <h2>Example Product Table</h2>
+    <table border="1">
+      <caption>PeanutPricer Example Data</caption>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Cost ($)</th>
+          <th>Margin (%)</th>
+          <th>Suggested Price ($)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Peanut Butter</td><td>2.00</td><td>50</td><td>4.00</td></tr>
+        <tr><td>Energy Bar</td><td>0.75</td><td>40</td><td>1.25</td></tr>
+        <tr><td>Trail Mix</td><td>1.50</td><td>30</td><td>2.14</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr>
+
+  <!-- FORM -->
+  <section>
+    <h2>Try It Yourself</h2>
+    <form action="#">
+      <label>Product name:
+        <input type="text" name="product">
+      </label><br>
+
+      <label>Cost ($):
+        <input type="number" name="cost" step="0.01">
+      </label><br>
+
+      <label>Margin (%):
+        <input type="number" name="margin" step="1" min="0" max="95">
+      </label><br>
+
+      <label>Category:
+        <select name="category">
+          <option>Food</option>
+          <option>Clothing</option>
+          <option>Software</option>
+        </select>
+      </label><br>
+
+      <label>Upload photo:
+        <input type="file" name="photo">
+      </label><br>
+
+      <label><input type="checkbox" name="agree"> I confirm this data is sample only.</label><br>
+
+      <input type="submit" value="Calculate">
+      <input type="reset" value="Clear">
+    </form>
+  </section>
+
+  <hr>
+
+  <!-- DETAILS / FAQ -->
+  <section>
+    <h2>FAQ</h2>
+
+    <details>
+      <summary>Does PeanutPricer need the internet?</summary>
+      <p>No. You can save this page and open it offline.</p>
+    </details>
+
+    <details>
+      <summary>Can I edit it?</summary>
+      <p>Yes. It’s plain HTML — open in any text editor.</p>
+    </details>
+
+    <details>
+      <summary>Is my data stored anywhere?</summary>
+      <p>No. All calculations happen in your browser.</p>
+    </details>
+  </section>
+
+  <hr>
+
+  <!-- MULTIMEDIA -->
+  <section>
+    <h2>Demo Media</h2>
+    <p>Audio example:</p>
+    <audio controls>
+      <source src="example.mp3" type="audio/mpeg">
+      Audio not supported.
+    </audio>
+
+    <p>Video example:</p>
+    <video width="240" controls>
+      <source src="example.mp4" type="video/mp4">
+      Video not supported.
+    </video>
+  </section>
+
+  <hr>
+
+  <!-- ASIDE / SIDEBAR -->
+  <aside>
+    <h3>Tip</h3>
+    <p>You can duplicate this file to start your own app landing page.</p>
+  </aside>
+
+  <hr>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <address>
+      PeanutPricer HQ<br>
+      42 Crunch Lane<br>
+      Maker City, 00042<br>
+      Email: <a href="mailto:hello@peanutpricer.example">hello@peanutpricer.example</a>
+    </address>
+  </section>
+
+  <hr>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 PeanutPricer — Simple pricing done right.</p>
+    <p><a href="#top">Back to top</a></p>
+  </footer>
+
+</body>
+</html>

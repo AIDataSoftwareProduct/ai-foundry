@@ -1,0 +1,8 @@
+{
+  "enabledCssSnippets": [
+    "agent-foundry"
+  ],
+  "showRibbon": true,
+  "theme": "obsidian",
+  "cssTheme": "Minimal"
+}

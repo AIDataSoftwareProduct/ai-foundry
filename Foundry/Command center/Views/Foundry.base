@@ -1,0 +1,101 @@
+views:
+  - type: cards
+    name: Projects
+    filters:
+      and:
+        - file.inFolder("Foundry/Command center/Projects")
+        - file.ext == "md"
+    order:
+      - file.name
+      - status
+      - next_action
+    sort:
+      - property: snapshot_date
+        direction: DESC
+    cardSize: 290
+  - type: cards
+    name: Blockers
+    filters:
+      and:
+        - file.inFolder("Foundry/Command center/Blockers")
+        - file.ext == "md"
+    order:
+      - file.name
+      - status
+      - next_action
+      - snapshot_date
+    sort:
+      - property: snapshot_date
+        direction: DESC
+    cardSize: 290
+  - type: cards
+    name: Agents
+    filters:
+      and:
+        - file.inFolder("Foundry/Command center/Agents")
+        - file.ext == "md"
+    order:
+      - file.name
+      - maturity
+      - summary
+      - snapshot_date
+    sort:
+      - property: maturity
+        direction: DESC
+    cardSize: 290
+  - type: cards
+    name: Recent decisions
+    filters:
+      and:
+        - or:
+          - file.inFolder("Foundry/Command center/Decisions")
+          - file.inFolder("Foundry/Command center/Decisions/Imported")
+        - file.ext == "md"
+    order:
+      - file.name
+      - decision_title
+      - decision_id
+      - status
+      - summary
+      - recorded
+    sort:
+      - property: recorded
+        direction: DESC
+    cardSize: 290
+    limit: 6
+  - type: cards
+    name: All decisions
+    filters:
+      and:
+        - or:
+          - file.inFolder("Foundry/Command center/Decisions")
+          - file.inFolder("Foundry/Command center/Decisions/Imported")
+        - file.ext == "md"
+    order:
+      - file.name
+      - decision_title
+      - decision_id
+      - status
+      - summary
+      - recorded
+    sort:
+      - property: recorded
+        direction: DESC
+    cardSize: 290
+  - type: cards
+    name: Recent runs
+    filters:
+      and:
+        - file.inFolder("Foundry/Command center/Runs")
+        - file.ext == "md"
+    order:
+      - file.name
+      - agent
+      - status
+      - summary
+      - recorded
+    sort:
+      - property: recorded
+        direction: DESC
+    cardSize: 290
+    limit: 8

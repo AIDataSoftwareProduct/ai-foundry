@@ -1,0 +1,66 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Generated databases (rebuildable projections, not source of truth)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Obsidian workspace state (keep settings, ignore volatile cache)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+
+# Local assistant settings
+.claude/*
+!.claude/agents/
+!.claude/agents/*.md
+
+# Public Dex repo (nested inside Dex/repo/) manages its own history
+Dex/repo/
+
+# Secrets
+.env
+.env.*
+
+# DB backups
+*.sqlite.bak*
+*.db.bak*
+
+# ── GitHub boundary (owner rule, 2026-11-26) ─────────────────────────────
+# GitHub holds HOW the system works (rules, agent definitions, code, schemas,
+# specs, templates). WHAT is in the Factory (content, file names, inventories,
+# run records, profile) stays on this machine only.
+OWNER_PROFILE.md
+context/*
+!context/README.md
+agents/*/data/
+agents/*/quality/
+agents/*/runs/
+agents/*/plans/
+agents/*/evals/results/
+agents/*/evals/outputs/
+agents/*/evals/tasks.jsonl
+infra/*/evals/results/
+blueprints/*/logs-v1/
+blueprints/*/evals-v1/
+blueprints/*/pilots/
+blueprints/*/portfolio/
+blueprints/*/patches/
+blueprints/librarian/docs/test-cases/
+blueprints/*/ROADMAP.md
+blueprints/*/ROADMAP-v1.md
+blueprints/*/CHANGELOG-v1.md
+blueprints/*/docs/CHANGELOG-v1.md
+blueprints/librarian/docs/EVALS.md
+
+# Raw legacy dumps (copied verbatim, local only, 2026-11-28)
+raw/

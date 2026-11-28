@@ -1,0 +1,1 @@
+Read `AGENTS.md` first. It is the shared entry point for Claude Code, Codex, Antigravity, and other agents across the `AI Foundry` folder (AI Foundry plus the Knowledge, Agent and Software factories). File state wins over chat history.

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "homepages": {
+    "Main Homepage": {
+      "kind": "File",
+      "value": "Foundry/Command center/Agent Foundry.md",
+      "openOnStartup": true,
+      "openMode": "Keep open notes",
+      "manualOpenMode": "Keep open notes",
+      "view": "Reading view",
+      "revertView": false
+    }
+  }
+}

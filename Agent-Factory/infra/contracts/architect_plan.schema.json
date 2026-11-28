@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "architect_plan.schema.json",
+  "title": "Architect plan",
+  "description": "The architect's output contract (agents/architect/AGENT.md, 'Output'). The YAML block an architect run returns; agent-builder takes it as input for execution.",
+  "type": "object",
+  "required": ["item", "known", "framing", "options", "choice", "outcome", "evals", "non_goals", "files_to_change", "steps", "acceptance", "verification", "abort_if", "premortem", "next_owner", "owner_decision_needed"],
+  "additionalProperties": true,
+  "properties": {
+    "item": {"type": "string", "pattern": "^[A-Z]{2,6}-\\d{3,}$"},
+    "known": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "inferred": {"type": "array"},
+    "missing": {"type": ["array", "string"]},
+    "framing": {"type": "string", "minLength": 10},
+    "options": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["name"], "properties": {"name": {"type": "string", "minLength": 1}}}},
+    "choice": {"type": "object", "required": ["option", "confidence", "why"], "properties": {
+      "option": {"type": "string", "minLength": 1},
+      "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
+      "why": {"type": "string", "minLength": 1}}},
+    "outcome": {"type": "string", "pattern": "\\d"},
+    "evals": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "non_goals": {"type": "array", "minItems": 1},
+    "files_to_change": {"type": "array", "minItems": 1},
+    "steps": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["n", "do", "done_when"], "properties": {
+      "n": {"type": "integer", "minimum": 1},
+      "do": {"type": "string", "minLength": 1},
+      "depends_on": {"type": "array"},
+      "done_when": {"type": "string", "minLength": 1}}}},
+    "acceptance": {"type": "array", "minItems": 1},
+    "verification": {"type": "array", "minItems": 1},
+    "abort_if": {"type": "array", "minItems": 1},
+    "premortem": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["failure", "early_signal"]}},
+    "next_owner": {"type": "string", "enum": ["agent-builder", "librarian", "owner", "observability"]},
+    "owner_decision_needed": {"type": "string", "minLength": 5}
+  }
+}

@@ -1,0 +1,37 @@
+tools:
+  - name: read_agent_spec
+    namespace: agent-builder
+    purpose: Read an existing agent spec for audit or upgrade.
+    permission_level: read
+    approval_required: false
+    failure_modes:
+      - missing file
+      - stale version
+
+  - name: write_agent_build_pack
+    namespace: agent-builder
+    purpose: Create a new agent build pack in the vault.
+    permission_level: write
+    approval_required: true
+    failure_modes:
+      - ambiguous target path
+      - missing owner
+
+  - name: update_agent_registry
+    namespace: agent-builder
+    purpose: Update blueprints/agent-builder/01_registry/agents.yaml after build, audit, upgrade, or deprecation.
+    permission_level: write
+    approval_required: true
+    failure_modes:
+      - duplicate agent_id
+      - missing readiness level
+
+  - name: emit_upgrade_patch
+    namespace: agent-builder
+    purpose: Write a versioned upgrade patch without silently mutating an active agent.
+    permission_level: write
+    approval_required: true
+    failure_modes:
+      - no rollback plan
+      - no evals to run
+

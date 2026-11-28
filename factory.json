@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "name": "AI Foundry",
+  "about": "Root marker and layer map. Code finds the root by this file. The root is also the one Obsidian vault.",
+  "layers": {
+    "foundry": {
+      "path": "Foundry",
+      "role": "coordinator: decisions, maturity queue, capability history, vision, vault setup (no code)"
+    },
+    "knowledge": {
+      "path": "Knowledge-Factory",
+      "role": "worker: data to information to maintained knowledge"
+    },
+    "agent": {
+      "path": "Agent-Factory",
+      "role": "worker: builds agents"
+    },
+    "software": {
+      "path": "Software-Factory",
+      "role": "enabler: tooling, scripts, runtime, infra, automation, maintenance"
+    }
+  },
+  "paths": {
+    "obsidian_vault": ".",
+    "vault": "Foundry/Command center",
+    "foundry": "Foundry",
+    "own_knowledge": "Knowledge-Factory/4-Knowledge",
+    "resources": "Knowledge-Factory/3-Resources",
+    "archive": "Knowledge-Factory/5-Archive",
+    "move_log": "Knowledge-Factory/5-Archive/_move-log.csv",
+    "agents": "Agent-Factory/agents",
+    "context": "Agent-Factory/context",
+    "infra": "Agent-Factory/infra",
+    "runtimes": "Agent-Factory/runtimes",
+    "agent_tools": "Software-Factory/agent-tools",
+    "vault_tools": "Software-Factory/vault-tools"
+  }
+}

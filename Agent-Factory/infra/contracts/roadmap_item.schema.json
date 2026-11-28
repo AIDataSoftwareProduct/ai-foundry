@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roadmap_item.schema.json",
+  "title": "Roadmap item",
+  "description": "One item in blueprints/<agent>/ROADMAP.md (LIFECYCLE.md). The schema checks shape; validate.py adds the stage rules: from outcomes-plan on, outcome has a number and evals is filled; from blueprint on, the framing gate is approved; from execution on, the blueprint gate is approved; done needs a result. A re-planned item may nest gates per round (gates: {r1: {...}, r2: {...}}); the last round counts.",
+  "type": "object",
+  "required": [
+    "id",
+    "stage",
+    "source",
+    "problem",
+    "outcome",
+    "evals",
+    "gates"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,6}-\\d{3,}$"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "idea",
+        "research",
+        "framing",
+        "outcomes-plan",
+        "blueprint",
+        "execution",
+        "evaluate",
+        "learn",
+        "done",
+        "dropped"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "minLength": 3
+    },
+    "problem": {
+      "type": "string",
+      "minLength": 3
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "evals": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "object"
+        ],
+        "pattern": "^(pending|approved \\d{4}-\\d{2}-\\d{2}|rejected \\d{4}-\\d{2}-\\d{2}|n/a)",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^(pending|approved \\d{4}-\\d{2}-\\d{2}|rejected \\d{4}-\\d{2}-\\d{2}|n/a)"
+        }
+      },
+      "properties": {}
+    },
+    "result": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    }
+  }
+}

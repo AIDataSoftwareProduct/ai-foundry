@@ -1,0 +1,14 @@
+{
+  "openBehavior": "file:Foundry/Command center/Agent Foundry.md",
+  "userIgnoreFilters": [
+    "Agent-Factory/raw/",
+    "Agent-Factory/runtimes/",
+    "Software-Factory/",
+    "Knowledge-Factory/5-Archive/",
+    "Knowledge-Factory/3-Resources/Library/",
+    "Knowledge-Factory/2-Areas/",
+    ".claude/",
+    ".codex/",
+    "/node_modules|\\.venv|__pycache__/"
+  ]
+}

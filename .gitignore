@@ -1,0 +1,147 @@
+# Factory root .gitignore (layers: Knowledge-Factory, Agent-Factory, Software-Factory)
+# Agent-Factory/.gitignore adds its own rules (incl. the GitHub boundary) on top of these.
+#
+# GitHub boundary (owner rule, 2026-11-26), applied to the whole Factory:
+# this repo is a rebuild kit. It holds HOW the system works (rules, agent
+# definitions, code, tools, templates, playbooks, vault config) and an empty
+# bucket skeleton. WHAT is in the Factory (notes, documents, decisions, runs,
+# inventories, archives, data) stays on the laptop only.
+
+# ── Content buckets: keep only README + .gitkeep ─────────────────────────
+/Knowledge-Factory/0-Inbox/*
+!/Knowledge-Factory/0-Inbox/README.md
+!/Knowledge-Factory/0-Inbox/.gitkeep
+/Knowledge-Factory/2-Areas/*
+!/Knowledge-Factory/2-Areas/README.md
+!/Knowledge-Factory/2-Areas/.gitkeep
+/Knowledge-Factory/3-Resources/*
+!/Knowledge-Factory/3-Resources/README.md
+!/Knowledge-Factory/3-Resources/.gitkeep
+# Knowledge notes are tracked (repo made private, decision 2026-11-28); binaries are ignored by extension below.
+!/Knowledge-Factory/3-Resources/Notes/
+/Knowledge-Factory/5-Archive/*
+!/Knowledge-Factory/5-Archive/README.md
+!/Knowledge-Factory/5-Archive/.gitkeep
+
+# ── Projects: code and project docs only, no documents or run output ─────
+*.pptx
+*.ppt
+*.xlsx
+*.xls
+*.docx
+*.doc
+*.one
+*.pdf
+*.csv
+/Knowledge-Factory/1-Projects/web-vibes/ppricer
+/Agent-Factory/runtimes/local-llm-harness/kb/
+/Agent-Factory/runtimes/local-llm-harness/sources/*.txt
+/Agent-Factory/runtimes/local-llm-harness/tests/results/
+/Knowledge-Factory/1-Projects/CascadeProjects/my-workspace/.windsurf/
+
+# ── Obsidian vault: keep config, dashboards, tools, templates, playbooks ─
+# Foundry layer: the root is the one Obsidian vault (.obsidian/ at the root is tracked).
+# Command center: track the dashboard and definitions; generated and per-item notes stay local.
+/Foundry/Command center/*
+!/Foundry/Command center/Agent Foundry.md
+!/Foundry/Command center/Welcome.md
+!/Foundry/Command center/Agents/
+!/Foundry/Command center/Playbooks/
+!/Foundry/Command center/Templates/
+!/Foundry/Command center/Views/
+!/Foundry/Command center/Capability map/
+/Foundry/Command center/Capability map/*
+!/Foundry/Command center/Capability map/Workflows/
+/.obsidian/workspace*.json
+/Software-Factory/vault-tools/.audit/
+
+# ── Original sources and media: large, copyrighted, read-only ────────────
+/Knowledge-Factory/3-Resources/Library/
+/Knowledge-Factory/3-Resources/Media/
+
+# ── Third-party clones (re-clone from upstream instead) ──────────────────
+/Knowledge-Factory/1-Projects/zeroclaw/
+/Knowledge-Factory/5-Archive/Agentic-OS-v1/Dex/repo/
+
+# ── Archive bulk: installers, duplicates, editor installs, junk ──────────
+/Knowledge-Factory/5-Archive/Duplicates/
+/Knowledge-Factory/5-Archive/Installers & zips/
+/Knowledge-Factory/5-Archive/Old AI tool configs/
+/Knowledge-Factory/5-Archive/Junk/
+/Knowledge-Factory/5-Archive/Lock files/
+/Knowledge-Factory/5-Archive/*.bundle
+/Knowledge-Factory/5-Archive/_git-*/
+/Knowledge-Factory/5-Archive/.venv*/
+# Move and duplicate inventories list personal file names
+/Knowledge-Factory/5-Archive/_*.csv
+
+# ── Unsorted binaries waiting for triage ─────────────────────────────────
+/Knowledge-Factory/0-Inbox/*.pdf
+
+# ── Environments, caches, build output ───────────────────────────────────
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+node_modules/
+dist/
+build/
+target/
+*.egg-info/
+
+# ── Rebuildable databases and indexes ────────────────────────────────────
+*.db
+*.db-wal
+*.db-shm
+*.db.bak*
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite.bak*
+
+# ── Secrets ──────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+credentials*.json
+client_secret*.json
+token*.json
+secrets.*
+
+# ── Local assistant and editor state ─────────────────────────────────────
+.claude/settings.local.json
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+**/.obsidian/cache/
+*.backup[0-9]*
+.DS_Store
+Thumbs.db
+desktop.ini
+/.makemd/
+/.space/
+
+# Personal files waiting to be moved into Gen Docs; never tracked.
+/_to-Gen-Docs/
+
+# Public repo (ai-foundry, 2026-11-28): notes that quote or name the owner, and the owner's own
+# knowledge, stay local. Revisit if the repo becomes private.
+/Foundry/Vision.md
+/Foundry/Decisions/
+/Foundry/Queue/
+/Knowledge-Factory/4-Knowledge/*
+!/Knowledge-Factory/4-Knowledge/Knowledge home.md
+
+/Software-Factory/sync/sync.log
+/Software-Factory/sync/pii_names.txt

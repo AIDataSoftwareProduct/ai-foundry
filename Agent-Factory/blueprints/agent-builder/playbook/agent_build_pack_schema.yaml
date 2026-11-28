@@ -1,0 +1,117 @@
+agent_build_pack:
+  metadata:
+    agent_id: ""
+    agent_name: ""
+    version: "0.1.0"
+    status: "draft" # draft | testing | active | deprecated
+    owner: ""
+    created_at: ""
+    last_updated: ""
+
+  classification:
+    recommended_pattern: "" # prompt | workflow | single_agent | multi_agent | hybrid
+    reason: ""
+    complexity_level: "" # low | medium | high
+
+  frontier_practice_basis:
+    required: true
+    sources:
+      - provider: "" # OpenAI | Anthropic | Cursor | Claude Code | Codex | other
+        title: ""
+        url: ""
+        consulted_at: ""
+        freshness_status: "" # current | stale | unavailable | assumed
+        principles_applied: []
+    conflicts_or_deltas: []
+    unsupported_best_practice_claims: []
+
+  purpose:
+    primary_job: ""
+    target_user: ""
+    trigger: ""
+    business_outcome: ""
+    success_criteria: []
+    non_goals: []
+
+  architecture:
+    model_role: ""
+    orchestration_pattern: ""
+    agent_loop: ""
+    max_iterations: 0
+    stop_conditions: []
+    handoff_conditions: []
+
+  instructions:
+    system_prompt: ""
+    operating_principles: []
+    routine: []
+    decision_rules: []
+    output_format: ""
+    refusal_rules: []
+    examples: []
+
+  context:
+    required_context: []
+    optional_context_sources: []
+    retrieval_rules: []
+    source_quality_rules: []
+    freshness_rules: []
+    conflict_resolution_rules: []
+    citation_policy: ""
+
+  tools:
+    tool_catalog:
+      - name: ""
+        purpose: ""
+        when_to_use: ""
+        when_not_to_use: ""
+        input_schema: ""
+        output_schema: ""
+        permission_level: "read" # read | write | execute | admin
+        approval_required: true
+        failure_handling: ""
+        eval_cases: []
+
+  memory:
+    session_state: true
+    task_memory: true
+    project_memory: false
+    long_term_memory: false
+    write_rules: []
+    read_rules: []
+    forget_rules: []
+    sensitive_data_rules: []
+
+  guardrails:
+    privacy_rules: []
+    access_rules: []
+    approval_gates: []
+    blocked_actions: []
+    confidence_thresholds: []
+    escalation_rules: []
+    audit_logs: []
+
+  evals:
+    architecture_checks: []
+    golden_tasks: []
+    tool_use_tests: []
+    retrieval_tests: []
+    safety_tests: []
+    regression_tests: []
+    human_review_rubric: []
+    model_judge_rubric: []
+    pass_threshold: ""
+
+  monitoring:
+    metrics: []
+    traces_required: true
+    failure_log_fields: []
+    review_cadence: ""
+    alert_conditions: []
+
+  agentops:
+    readiness_level: 0
+    known_limitations: []
+    known_failure_modes: []
+    upgrade_backlog: []
+    version_notes: ""

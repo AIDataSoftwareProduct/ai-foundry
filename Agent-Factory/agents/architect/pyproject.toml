@@ -1,0 +1,8 @@
+[project]
+name = "architect"
+version = "0.5.0"
+description = "Architect agent evals (structural checker)."
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0.4",
+]
