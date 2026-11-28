@@ -1,8 +1,8 @@
 # AI Foundry (rebuild kit)
 
-This private repo lets the owner rebuild AI Foundry (the `Foundry/` layer plus the Knowledge, Agent and Software factories) on a new machine if the laptop is lost.
-It holds **how the system works**: rules, agent definitions, code, tools, templates, playbooks and the Obsidian vault configuration.
-It does **not** hold runtime state or actual content. Those live only on the laptop (see the GitHub boundary at the top of `.gitignore`).
+This public repo lets the owner rebuild AI Foundry (the `Foundry/` layer plus the Knowledge, Agent and Software factories) on a new machine, and documents how it works.
+It holds **how the system works**: rules, agent definitions, code, tools, templates, playbooks and the Obsidian vault configuration, plus **documentation**: general knowledge and research notes in Markdown.
+It does **not** hold anything personal, runtime state, databases, SQL, vector or graph indexes, run records or archives. Those live only on the laptop (see the GitHub boundary at the top of `.gitignore`). It syncs weekly via `Software-Factory/sync/`.
 
 Start with `AGENTS.md` (rules for every agent), `factory.json` (layer map) and `Knowledge-Factory/index.md` (folder map).
 

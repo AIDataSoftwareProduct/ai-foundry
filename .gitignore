@@ -1,11 +1,11 @@
-# Factory root .gitignore (layers: Knowledge-Factory, Agent-Factory, Software-Factory)
-# Agent-Factory/.gitignore adds its own rules (incl. the GitHub boundary) on top of these.
+# AI Foundry root .gitignore. Agent-Factory/.gitignore adds its own rules on top.
 #
-# GitHub boundary (owner rule, 2026-11-26), applied to the whole Factory:
-# this repo is a rebuild kit. It holds HOW the system works (rules, agent
-# definitions, code, tools, templates, playbooks, vault config) and an empty
-# bucket skeleton. WHAT is in the Factory (notes, documents, decisions, runs,
-# inventories, archives, data) stays on the laptop only.
+# GitHub boundary (owner rule, updated 2026-11-28). Public repo: AIDataSoftwareProduct/ai-foundry.
+# IN:  how the system works (rules, agent definitions, code, tools, templates, playbooks, vault
+#      config) PLUS documentation: general knowledge and research notes as Markdown.
+# OUT: anything personal (lives in C:\Users\Asus\Gen Docs), runtimes and their state, databases,
+#      SQL, vector/graph stores and indexes, run records, inventories, archives, office files,
+#      PDFs and media. Software-Factory/sync/pii_check.py blocks any commit that looks personal.
 
 # ── Content buckets: keep only README + .gitkeep ─────────────────────────
 /Knowledge-Factory/0-Inbox/*
@@ -50,8 +50,10 @@
 !/Foundry/Command center/Templates/
 !/Foundry/Command center/Views/
 !/Foundry/Command center/Capability map/
-/Foundry/Command center/Capability map/*
-!/Foundry/Command center/Capability map/Workflows/
+/Foundry/Command center/Capability map/Latest factory audit.md
+/Foundry/Command center/Capability map/Vault maintenance.md
+!/Foundry/Command center/Knowledge/
+!/Foundry/Command center/Notes/
 /.obsidian/workspace*.json
 /Software-Factory/vault-tools/.audit/
 
@@ -136,12 +138,30 @@ desktop.ini
 /_to-Gen-Docs/
 
 # Public repo (ai-foundry, 2026-11-28): notes that quote or name the owner, and the owner's own
-# knowledge, stay local. Revisit if the repo becomes private.
+# knowledge files other than Markdown, stay local.
 /Foundry/Vision.md
 /Foundry/Decisions/
 /Foundry/Queue/
-/Knowledge-Factory/4-Knowledge/*
-!/Knowledge-Factory/4-Knowledge/Knowledge home.md
+# Own knowledge: Markdown documentation is public (the PII check still guards it); nothing else.
+/Knowledge-Factory/4-Knowledge/**/*.*
+!/Knowledge-Factory/4-Knowledge/**/*.md
 
 /Software-Factory/sync/sync.log
 /Software-Factory/sync/pii_names.txt
+
+# Databases, SQL, vector/graph stores and indexes (never public)
+*.sql
+*.duckdb
+*.parquet
+*.faiss
+*.index
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.lance
+*.ann
+chroma*/
+.context/
+**/data/normalized/
+**/data/index/
